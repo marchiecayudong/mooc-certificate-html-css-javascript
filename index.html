@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MOOC Certificate Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #006d77;
+      --secondary: #83c5be;
+      --accent: #ffd166;
+      --text-dark: #073b4c;
+      --text-light: #edf6f9;
+      --bg: #f7f9f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--secondary), var(--bg));
+      color: var(--text-dark);
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    .container {
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      max-width: 1000px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .form-section {
+      flex: 1 1 350px;
+      background: var(--primary);
+      color: var(--text-light);
+      padding: 30px;
+    }
+
+    .form-section h2 {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+    }
+
+    button {
+      background: var(--accent);
+      color: var(--text-dark);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ffe066;
+    }
+
+    .certificate-section {
+      flex: 2 1 600px;
+      padding: 40px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .certificate {
+      background: white;
+      border: 10px solid var(--secondary);
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .certificate::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(255, 209, 102, 0.1), transparent 70%);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .certificate h1 {
+      font-size: 28px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .certificate h2 {
+      font-size: 22px;
+      color: var(--text-dark);
+      margin: 10px 0;
+    }
+
+    .certificate p {
+      font-size: 16px;
+      color: #444;
+      margin: 8px 0;
+    }
+
+    .certificate .seal {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 14px;
+      transform: rotate(-15deg);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-section">
+      <h2>Generate Certificate</h2>
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter recipient name">
+      </div>
+      <div class="form-group">
+        <label for="course">Course Title</label>
+        <input type="text" id="course" placeholder="Enter course title">
+      </div>
+      <div class="form-group">
+        <label for="issuer">Issued By</label>
+        <input type="text" id="issuer" placeholder="Institution or Organization">
+      </div>
+      <div class="form-group">
+        <label for="date">Completion Date</label>
+        <input type="date" id="date">
+      </div>
+      <div style="margin-top:20px; text-align:center;">
+        <button onclick="generateCertificate()">Generate</button>
+        <button onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="certificate-section">
+      <div id="certificate" class="certificate fade-in">
+        <h1>Certificate of Completion</h1>
+        <p>This certificate is proudly presented to</p>
+        <h2 id="cert-name">[Recipient Name]</h2>
+        <p>for successfully completing</p>
+        <h2 id="cert-course">[Course Title]</h2>
+        <p>Issued by <strong id="cert-issuer">[Institution Name]</strong></p>
+        <p>on <span id="cert-date">[Date]</span></p>
+        <div class="seal">Official</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generateCertificate() {
+      const name = document.getElementById('name').value.trim() || '[Recipient Name]';
+      const course = document.getElementById('course').value.trim() || '[Course Title]';
+      const issuer = document.getElementById('issuer').value.trim() || '[Institution Name]';
+      const date = document.getElementById('date').value ? new Date(document.getElementById('date').value).toLocaleDateString() : '[Date]';
+
+      document.getElementById('cert-name').textContent = name;
+      document.getElementById('cert-course').textContent = course;
+      document.getElementById('cert-issuer').textContent = issuer;
+      document.getElementById('cert-date').textContent = date;
+
+      const cert = document.getElementById('certificate');
+      cert.classList.remove('fade-in');
+      void cert.offsetWidth; // restart animation
+      cert.classList.add('fade-in');
+
+      // Play a subtle animation or sound
+      const sound = new Audio('https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg');
+      sound.play().catch(()=>{});
+    }
+  </script>
+</body>
+</html>
